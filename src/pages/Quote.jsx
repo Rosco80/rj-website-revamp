@@ -173,6 +173,33 @@ const Quote = () => {
         }
 
         try {
+            // Forward quote lead and calculations to Web3Forms for immediate email notification
+            fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
+                body: JSON.stringify({
+                    access_key: "abc3b632-0b91-419d-8f11-070476427b7c",
+                    subject: `New Quote Lead: ${data.name} (${data.company}) - ${quoteResult.inputs.species.species}`,
+                    from_name: "R&J Quote Engine",
+                    name: data.name,
+                    email: data.email,
+                    company: data.company,
+                    species: quoteResult.inputs.species.species,
+                    grade: quoteResult.inputs.grade,
+                    dimensions: quoteResult.inputs.dimensions,
+                    quantity: `${Number(quoteResult.inputs.quantity).toLocaleString()} pieces`,
+                    volume_m3: `${quoteResult.inputs.volumeM3?.toFixed(2)} m³`,
+                    surface_treatment: quoteResult.inputs.isS4S ? "S4S (Surfaced 4 Sides)" : "Rough Sawn",
+                    drying: quoteResult.inputs.isKD ? "Kiln Dried (KD)" : "Air Dried / Standard",
+                    destination_region: quoteResult.inputs.region.region,
+                    estimated_total_myr: `RM ${quoteResult.calculation.totalCostMYR.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`,
+                    estimated_total_usd: `$${quoteResult.calculation.totalCostUSD.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD`
+                }),
+            }).catch(err => console.error("Web3Forms quote submission error:", err));
+
             const blob = await pdf(
                 <QuotePDF quoteData={{...quoteResult, lead: data}} contactEmail={fallbackSettings.contactEmail} />
             ).toBlob();

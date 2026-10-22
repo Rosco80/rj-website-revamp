@@ -15,11 +15,20 @@ export const initPostHog = () => {
 
   posthog.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
-    persistence: 'memory', // Cookieless/memory-only persistence to respect privacy without cookie banner
+    persistence: 'localStorage+cookie',
     autocapture: true,
     capture_pageview: false, // Tracked manually via router to ensure clean SPA transitions
     capture_pageleave: true,
-    disable_session_recording: true, // Cookieless mode
+    disable_session_recording: false,
+    session_recording: {
+      recordCanvas: true,
+      maskAllInputs: false,
+      maskInputOptions: {
+        password: true,
+      },
+    },
+    capture_performance: true,
+    enable_recording_console_log: true,
   });
 
   isInitialized = true;
