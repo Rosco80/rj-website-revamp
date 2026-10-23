@@ -1,6 +1,6 @@
 import posthog from 'posthog-js';
 
-const POSTHOG_KEY = import.meta.env.VITE_POSTHOG_KEY || 'phc_tZEysUqymcjUVCcKcvioofdps25FiPhMAjXQy9pddsnB';
+const POSTHOG_KEY = import.meta.env.VITE_POSTHOG_KEY || 'phc_BAnWVrwDtB7tCV6eHhfQcbshoERVUE7rmz5nUD6HBQgT';
 const POSTHOG_HOST = import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com';
 
 let isInitialized = false;

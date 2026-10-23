@@ -1,7 +1,7 @@
 # Eavesdrop Plan
 
 ## Setup
-- **project_id**: 614125
+- **project_id**: Dedicated R&J Wood Project (API Token: `phc_BAnWVrwDtB7tCV6eHhfQcbshoERVUE7rmz5nUD6HBQgT`)
 - **region**: US (https://us.i.posthog.com)
 - **site_url**: https://rjwoodtrading.com
 - **install_method**: react-vite (posthog-js)
