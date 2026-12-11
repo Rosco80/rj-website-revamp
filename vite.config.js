@@ -9,7 +9,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'sanity-vendor': ['sanity', '@sanity/client', '@sanity/icons'],
+          // No Sanity manual chunk: forcing `sanity` here pulled the whole Studio (~5 MB) into a
+          // chunk modulepreloaded on every page. Rollup's automatic splitting keeps the client
+          // with Blog/BlogPost and the Studio inside StudioPage's lazy chunk.
           'lucide-vendor': ['lucide-react'],
         }
       }

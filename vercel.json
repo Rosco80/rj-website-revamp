@@ -8,7 +8,7 @@
     ],
     "rewrites": [
         {
-            "source": "/(.*)",
+            "source": "/((?!assets/|.*\\.(?:ico|png|jpe?g|webp|avif|gif|svg|xml|txt|css|js|mjs|map|json|pdf|woff2?)$).*)",
             "destination": "/index.html"
         }
     ]

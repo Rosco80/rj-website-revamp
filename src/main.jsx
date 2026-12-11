@@ -9,6 +9,11 @@ import { initPostHog } from './lib/posthog'
 
 initPostHog()
 
+// index.html ships homepage meta tags for crawlers that don't run JS. Under React 19,
+// react-helmet-async renders tags natively and never replaces existing ones, so remove
+// the static copies before <SEO> renders the per-page set.
+document.querySelectorAll('[data-static-seo]').forEach((node) => node.remove())
+
 const container = document.getElementById('root')
 const app = (
   <StrictMode>

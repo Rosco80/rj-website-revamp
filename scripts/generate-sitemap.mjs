@@ -18,31 +18,34 @@ const client = createClient({
     useCdn: true,
 });
 
-const today = new Date().toISOString().split('T')[0];
-
+// Static pages carry no <lastmod>: stamping them with the build date on every deploy
+// makes the value meaningless and teaches Google to ignore it. Blog posts use _updatedAt.
 const staticPages = [
-    { url: '/',          changefreq: 'monthly', priority: '1.0', lastmod: today },
-    { url: '/about',     changefreq: 'monthly', priority: '0.8', lastmod: today },
-    { url: '/products',  changefreq: 'monthly', priority: '0.9', lastmod: today },
-    { url: '/products/balau', changefreq: 'monthly', priority: '0.9', lastmod: today },
-    { url: '/products/merbau', changefreq: 'monthly', priority: '0.9', lastmod: today },
-    { url: '/products/teak', changefreq: 'monthly', priority: '0.9', lastmod: today },
-    { url: '/export/europe', changefreq: 'monthly', priority: '0.9', lastmod: today },
-    { url: '/export/middle-east', changefreq: 'monthly', priority: '0.9', lastmod: today },
-    { url: '/vitrex',    changefreq: 'monthly', priority: '0.7', lastmod: today },
-    { url: '/agarwood',  changefreq: 'monthly', priority: '0.7', lastmod: today },
-    { url: '/blog',      changefreq: 'weekly',  priority: '0.8', lastmod: today },
-    { url: '/quote',     changefreq: 'yearly',  priority: '0.6', lastmod: today },
-    { url: '/privacy',   changefreq: 'yearly',  priority: '0.5', lastmod: today },
-];
+    '/',
+    '/about',
+    '/products',
+    '/products/balau',
+    '/products/merbau',
+    '/products/teak',
+    '/export/europe',
+    '/export/middle-east',
+    '/wood-comparison',
+    '/compliance',
+    '/vitrex',
+    '/agarwood',
+    '/blog',
+    '/resources',
+    '/quote',
+    '/contact',
+    '/privacy',
+].map((url) => ({ url }));
 
-function urlEntry({ url, changefreq, priority, lastmod }) {
+// Google ignores <changefreq> and <priority>; it only uses <loc> and an accurate <lastmod>.
+function urlEntry({ url, lastmod }) {
     return [
         '  <url>',
         `    <loc>${BASE_URL}${url}</loc>`,
         lastmod ? `    <lastmod>${lastmod}</lastmod>` : null,
-        `    <changefreq>${changefreq}</changefreq>`,
-        `    <priority>${priority}</priority>`,
         '  </url>',
     ].filter(Boolean).join('\n');
 }
@@ -51,7 +54,7 @@ async function generate() {
     let posts = [];
     try {
         posts = await client.fetch(
-            `*[_type == "post" && defined(slug.current)]{ "slug": slug.current, publishedAt } | order(publishedAt desc)`
+            `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))]{ "slug": slug.current, publishedAt, _updatedAt } | order(publishedAt desc)`
         );
         console.log(`📝  Found ${posts.length} blog post(s) in Sanity`);
     } catch (err) {
@@ -60,11 +63,9 @@ async function generate() {
 
     const entries = [
         ...staticPages.map(urlEntry),
-        ...posts.map(({ slug, publishedAt }) => urlEntry({
+        ...posts.map(({ slug, publishedAt, _updatedAt }) => urlEntry({
             url: `/blog/${slug}`,
-            lastmod: publishedAt ? publishedAt.split('T')[0] : new Date().toISOString().split('T')[0],
-            changefreq: 'never',
-            priority: '0.7',
+            lastmod: (_updatedAt || publishedAt || new Date().toISOString()).split('T')[0],
         })),
     ].join('\n');
 

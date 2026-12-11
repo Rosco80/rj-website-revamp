@@ -2,13 +2,38 @@ import { Helmet } from 'react-helmet-async'
 
 const SITE_URL = 'https://rjwoodtrading.com'
 const SITE_NAME = 'R&J Wood Trading'
-const DEFAULT_IMAGE = '/hero-home.webp'
+const DEFAULT_IMAGE = '/og-default.jpg'
+
+// URL prefixes that group pages but have no page of their own (e.g. /export/europe exists, /export doesn't).
+const NON_PAGE_PATHS = new Set(['/export'])
+
+// Social scrapers and schema validators require absolute URLs.
+const toAbsoluteUrl = (url) => (url && url.startsWith('/') ? `${SITE_URL}${url}` : url)
+
+// "middle-east" -> "Middle East"
+const humanizeSlug = (slug) =>
+    decodeURIComponent(slug)
+        .split('-')
+        .filter(Boolean)
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ')
 
 // Accepts either a single `schema` object or a `schemas` array.
 // Multiple schemas = multiple <script type="application/ld+json"> blocks per page.
-export default function SEO({ title, description, canonical, image, schema, schemas }) {
+// `breadcrumbs` optionally overrides the auto-generated labels, one per path segment.
+export default function SEO({
+    title,
+    description,
+    canonical,
+    image,
+    type = 'website',
+    breadcrumbs,
+    noindex = false,
+    schema,
+    schemas,
+}) {
     const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - Sustainable Timber Supplier Malaysia`
-    const metaImage = image || DEFAULT_IMAGE
+    const metaImage = toAbsoluteUrl(image || DEFAULT_IMAGE)
     const canonicalUrl = canonical ? `${SITE_URL}${canonical}` : null
 
     // Normalise: always work with an array
@@ -20,7 +45,15 @@ export default function SEO({ title, description, canonical, image, schema, sche
 
     // Base Architecture for AEO: Every page has a Breadcrumb List (unless it's homepage)
     const urlPath = canonical ? canonical.split('/').filter(Boolean) : [];
-    const breadcrumbSchema = urlPath.length > 0 ? {
+    const crumbs = urlPath
+        .map((pathChunk, index) => ({
+            name: breadcrumbs?.[index] || humanizeSlug(pathChunk),
+            path: `/${urlPath.slice(0, index + 1).join('/')}`,
+            isLast: index === urlPath.length - 1,
+        }))
+        // Every breadcrumb item must link to a real page; skip path prefixes that have no route.
+        .filter((crumb) => crumb.isLast || !NON_PAGE_PATHS.has(crumb.path));
+    const breadcrumbSchema = crumbs.length > 0 ? {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -30,11 +63,11 @@ export default function SEO({ title, description, canonical, image, schema, sche
                 "name": "Home",
                 "item": SITE_URL
             },
-            ...urlPath.map((pathChunk, index) => ({
+            ...crumbs.map((crumb, index) => ({
                 "@type": "ListItem",
                 "position": index + 2,
-                "name": pathChunk.charAt(0).toUpperCase() + pathChunk.slice(1),
-                "item": `${SITE_URL}/${urlPath.slice(0, index + 1).join('/')}`
+                "name": crumb.name,
+                "item": `${SITE_URL}${crumb.path}`
             }))
         ]
     } : null;
@@ -63,22 +96,19 @@ export default function SEO({ title, description, canonical, image, schema, sche
         <Helmet>
             <title>{fullTitle}</title>
             <meta name="description" content={description} />
+            {noindex && <meta name="robots" content="noindex, follow" />}
             {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
-            {/* GEO Targeting: Target Regions (Europe, NA, Middle East, Asia) */}
-            {canonicalUrl && <link rel="alternate" hreflang="en" href={canonicalUrl} />}
-            {canonicalUrl && <link rel="alternate" hreflang="en-GB" href={canonicalUrl} />}
-            {canonicalUrl && <link rel="alternate" hreflang="en-US" href={canonicalUrl} />}
-            {canonicalUrl && <link rel="alternate" hreflang="en-AE" href={canonicalUrl} />}
-            {canonicalUrl && <link rel="alternate" hreflang="en-SG" href={canonicalUrl} />}
-            {canonicalUrl && <link rel="alternate" hreflang="x-default" href={canonicalUrl} />}
+            {/* Single-language site: one URL serves every region, so only en + x-default apply */}
+            {canonicalUrl && <link rel="alternate" hrefLang="en" href={canonicalUrl} />}
+            {canonicalUrl && <link rel="alternate" hrefLang="x-default" href={canonicalUrl} />}
 
             {/* Open Graph */}
             <meta property="og:title" content={fullTitle} />
             <meta property="og:description" content={description} />
             <meta property="og:image" content={metaImage} />
             {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
-            <meta property="og:type" content="website" />
+            <meta property="og:type" content={type} />
             <meta property="og:site_name" content={SITE_NAME} />
 
             {/* Twitter Card */}

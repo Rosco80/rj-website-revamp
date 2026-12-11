@@ -61,13 +61,20 @@ const BlogPost = () => {
                 title={post.title}
                 description={post.excerpt}
                 canonical={`/blog/${post.slug.current}`}
+                type="article"
+                breadcrumbs={['Blog', post.title]}
                 image={post.mainImage ? urlFor(post.mainImage).width(1200).url() : undefined}
                 schema={{
                     "@context": "https://schema.org",
                     "@type": "BlogPosting",
+                    "mainEntityOfPage": {
+                        "@type": "WebPage",
+                        "@id": `https://rjwoodtrading.com/blog/${post.slug.current}`
+                    },
                     "headline": post.title,
                     "description": post.excerpt,
                     "datePublished": post.publishedAt,
+                    "dateModified": post._updatedAt || post.publishedAt,
                     "image": post.mainImage ? urlFor(post.mainImage).width(1200).url() : undefined,
                     "author": { "@type": "Organization", "name": "R&J Wood Trading" },
                     "publisher": { "@type": "Organization", "name": "R&J Wood Trading", "url": "https://rjwoodtrading.com" }

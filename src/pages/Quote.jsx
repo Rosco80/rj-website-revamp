@@ -252,7 +252,7 @@ const Quote = () => {
 
     return (
         <div className="w-full bg-brand-cream pt-32 pb-24 min-h-screen">
-            <SEO title="Automated Quote Engine" description="Calculate indicative pricing for premium Malaysian timber." />
+            <SEO title="Automated Quote Engine" description="Calculate indicative pricing for premium Malaysian timber." canonical="/quote" />
             <div className="max-w-6xl mx-auto px-6 md:px-12">
                 <Link to="/" className="inline-flex items-center gap-2 text-brand-clay font-mono text-sm uppercase tracking-widest mb-12 hover:text-brand-moss transition-colors group">
                     <ArrowLeft size={16} className="transform group-hover:-translate-x-1 transition-transform" /> Back to Home

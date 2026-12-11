@@ -77,8 +77,9 @@ const Hero = () => {
                             alt="Raw Malaysian timber logs and planks"
                             title="Sustainably sourced Malaysian hardwood — R&J Wood Trading"
                             className="w-full h-full object-cover"
-                            fetchpriority="high"
-                            loading="eager"
+                            width="810"
+                            height="538"
+                            fetchPriority="high"
                         />
                         {/* Overlay for aesthetic tint */}
                         <div className="absolute inset-0 bg-brand-moss/10 mix-blend-multiply transition-opacity hover:opacity-0 duration-700"></div>
