@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import NotFound from './NotFound';
 import SEO from '../components/SEO';
 import { ShieldCheck, Ruler, Anchor, Leaf, ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
@@ -79,7 +80,7 @@ const Species = () => {
     }, [id, speciesInfo]);
 
     if (!speciesInfo) {
-        return <Navigate to="/products" replace />;
+        return <NotFound />;
     }
 
     const { name, seoTitle, seoDescription, keywords, heroTagline, heroImage, description, techSpecs, sellingPoints } = speciesInfo;
@@ -93,14 +94,18 @@ const Species = () => {
                 schemas={[
                     {
                         "@context": "https://schema.org",
-                        "@type": "Product",
+                        "@type": "Service",
                         "name": `${name} - Premium Sawn Timber`,
                         "description": description,
+                        "serviceType": "Wholesale Timber Supply",
+                        "provider": { "@id": "https://rjwoodtrading.com/#organization" },
+                        "areaServed": [
+                            { "@type": "Place", "name": "Europe" },
+                            { "@type": "Place", "name": "Middle East" },
+                            { "@type": "Place", "name": "North America" },
+                            { "@type": "Place", "name": "East Asia" }
+                        ],
                         "material": name,
-                        "brand": {
-                            "@type": "Brand",
-                            "name": "R&J Wood Trading"
-                        },
                         "countryOfOrigin": {
                             "@type": "Country",
                             "name": "Malaysia"

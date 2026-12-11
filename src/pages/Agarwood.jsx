@@ -47,18 +47,20 @@ const Agarwood = () => {
                 schemas={[
                     {
                         "@context": "https://schema.org",
-                        "@type": "Product",
-                        "name": "Pure Agarwood Essential Oil (Oud)",
+                        "@type": "Service",
+                        "name": "Pure Agarwood Essential Oil (Oud) Supply",
                         "description": "Premium agarwood essential oil distilled from Aquilaria Malaccensis trees, sustainably cultivated in private Malaysian plantations. Nature's liquid gold — pure, potent, and ethically produced.",
-                        "brand": { "@type": "Brand", "name": "R&J Wood Trading" },
+                        "serviceType": "Specialty Wood Products Supply",
+                        "provider": { "@id": "https://rjwoodtrading.com/#organization" },
+                        "areaServed": [
+                            { "@type": "Place", "name": "Europe" },
+                            { "@type": "Place", "name": "Middle East" },
+                            { "@type": "Place", "name": "North America" },
+                            { "@type": "Place", "name": "East Asia" }
+                        ],
                         "material": "Aquilaria Malaccensis",
                         "countryOfOrigin": { "@type": "Country", "name": "Malaysia" },
-                        "image": "https://rjwoodtrading.com/agarwood-oil.webp",
-                        "offers": {
-                            "@type": "Offer",
-                            "availability": "https://schema.org/InStock",
-                            "url": "https://rjwoodtrading.com/quote"
-                        }
+                        "image": "https://rjwoodtrading.com/agarwood-oil.webp"
                     },
                     {
                         "@context": "https://schema.org",

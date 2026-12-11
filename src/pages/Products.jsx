@@ -174,37 +174,24 @@ const Products = () => {
             "@type": "CollectionPage",
             "name": "Sustainably Sourced Malaysian Hardwoods & Timber Products",
             "description": "Premium Malaysian hardwoods (Balau, Merbau, Teak) certified sustainable, PEFC-adherent and EUDR-compliant.",
-            "url": "https://rjwoodtrading.com/products"
-        },
-        ...timberProducts.map((p, idx) => ({
-            "@context": "https://schema.org",
-            "@type": "Product",
-            "name": p.title,
-            "image": `https://rjwoodtrading.com${p.image}`,
-            "description": p.description,
-            "category": "Timber > " + p.category,
-            "brand": {
-                "@type": "Brand",
-                "name": "R&J Wood Trading"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Sourcing Certification",
-                    "value": "PEFC Certified (Chain of Custody)"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Regulatory Compliance",
-                    "value": "EUDR Compliant (Deforestation-Free)"
-                }
-            ],
-            "offers": {
-                "@type": "AggregateOffer",
-                "priceCurrency": "USD",
-                "priceRange": "$$$"
+            "url": "https://rjwoodtrading.com/products",
+            "mainEntity": {
+                "@type": "ItemList",
+                "itemListElement": timberProducts.map((p, idx) => ({
+                    "@type": "ListItem",
+                    "position": idx + 1,
+                    "item": {
+                        "@type": "Service",
+                        "name": p.title,
+                        "description": p.description,
+                        "image": `https://rjwoodtrading.com${p.image}`,
+                        "serviceType": "Wholesale Timber Supply",
+                        "category": "Timber > " + p.category,
+                        "provider": { "@id": "https://rjwoodtrading.com/#organization" }
+                    }
+                }))
             }
-        }))
+        }
     ];
 
     return (
