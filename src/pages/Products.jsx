@@ -13,14 +13,16 @@ const timberProducts = [
         category: "Structural Timber",
         image: "/products/Heavy_hard_wood.webp",
         description: "Extremely durable, high-density timber designed for heavy structural use and critical load-bearing applications.",
-        keywords: "Wholesale Balau timber, Merbau wood export"
+        keywords: "Wholesale Balau timber, Merbau wood export",
+        links: [{ label: "Balau specifications", to: "/products/balau" }, { label: "Merbau specifications", to: "/products/merbau" }]
     },
     {
         title: "Medium Hardwood",
         category: "Versatile Timber",
         image: "/products/medium_hardwood_lumber.webp",
         description: "Balanced strength and workability, ideal for general construction, heavy duty furniture, and decking.",
-        keywords: "Sustainably sourced Keruing, Malaysian timber supplier"
+        keywords: "Sustainably sourced Keruing, Malaysian timber supplier",
+        links: [{ label: "Keruing specifications", to: "/products/keruing" }]
     },
     {
         title: "Light Hardwood",
@@ -45,13 +47,15 @@ const timberProducts = [
         title: "Plywood",
         category: "Engineered Wood",
         image: "/products/plywoodpng.webp",
-        description: "High-grade, sustainably bonded plywood providing exceptional stability for both structural and decorative purposes."
+        description: "High-grade, sustainably bonded plywood providing exceptional stability for both structural and decorative purposes.",
+        links: [{ label: "Plywood specifications", to: "/products/plywood" }]
     },
     {
         title: "Hardwood Flooring",
         category: "Interiors",
         image: "/products/flooring.webp",
-        description: "Elegant and resilient flooring solutions combining structural integrity with rich, warm organic textures."
+        description: "Elegant and resilient flooring solutions combining structural integrity with rich, warm organic textures.",
+        links: [{ label: "Flooring specifications", to: "/products/hardwood-flooring" }]
     }
 ];
 
@@ -88,21 +92,24 @@ const flooringProducts = [
         category: "Interior Flooring",
         image: "/products/flooring_lifestyle_1.webp",
         description: "Warm, inviting, and incredibly durable. Our Balau flooring brings nature's resilience indoors.",
-        keywords: "Balau timber flooring, sustainable parquet"
+        keywords: "Balau timber flooring, sustainable parquet",
+        speciesLink: "/products/balau"
     },
     {
         title: "Merbau Wide Plank Flooring",
         category: "Interior Flooring",
         image: "/products/flooring_lifestyle_2.webp",
         description: "Rich, dark tones with stunning grain patterns that elevate any contemporary or classic room.",
-        keywords: "Merbau flooring planks, dark tropical hardwood"
+        keywords: "Merbau flooring planks, dark tropical hardwood",
+        speciesLink: "/products/merbau"
     },
     {
         title: "Teak Herringbone Pattern",
         category: "Premium Flooring",
         image: "/products/flooring_lifestyle_3.webp",
         description: "Timeless elegance meets modern installation. Sustainably sourced Teak in a classic herringbone layout.",
-        keywords: "Bespoke Teak flooring, high-end wood flooring"
+        keywords: "Bespoke Teak flooring, high-end wood flooring",
+        speciesLink: "/products/teak"
     }
 ];
 
@@ -319,10 +326,14 @@ const Products = () => {
                                             {prod.keywords}
                                         </span>
                                     )}
-                                    <Link to="/about" className="inline-flex items-center gap-2 text-brand-moss font-medium text-sm hover:text-brand-clay transition-colors mt-auto group/link">
-                                        Learn about grading
-                                        <ArrowRight size={16} className="group-hover/link:translate-x-1 transition-transform" />
-                                    </Link>
+                                    <div className="mt-auto flex flex-col gap-2">
+                                        {(prod.links || [{ label: 'Learn about grading', to: '/about' }]).map((link) => (
+                                            <Link key={link.to} to={link.to} className="inline-flex items-center gap-2 text-brand-moss font-medium text-sm hover:text-brand-clay transition-colors group/link">
+                                                {link.label}
+                                                <ArrowRight size={16} className="group-hover/link:translate-x-1 transition-transform" />
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         ))}
@@ -381,7 +392,13 @@ const Products = () => {
                                             {prod.keywords}
                                         </span>
                                     )}
-                                    <Link to="/quote" className="inline-flex items-center gap-2 text-brand-clay font-medium text-sm hover:text-[#a64526] transition-colors mt-auto group/link">
+                                    {prod.speciesLink && (
+                                        <Link to={prod.speciesLink} className="inline-flex items-center gap-2 text-brand-moss font-medium text-sm hover:text-brand-clay transition-colors mt-auto mb-2 group/link">
+                                            Species specifications
+                                            <ArrowRight size={16} className="group-hover/link:translate-x-1 transition-transform" />
+                                        </Link>
+                                    )}
+                                    <Link to="/quote" className={`inline-flex items-center gap-2 text-brand-clay font-medium text-sm hover:text-[#a64526] transition-colors group/link ${prod.speciesLink ? '' : 'mt-auto'}`}>
                                         Request flooring specs
                                         <ArrowRight size={16} className="group-hover/link:translate-x-1 transition-transform" />
                                     </Link>
