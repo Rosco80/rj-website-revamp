@@ -1,9 +1,10 @@
 import React, { useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
+import NotFound from './pages/NotFound';
 import { Analytics } from '@vercel/analytics/react';
 import posthog from './lib/posthog';
 
@@ -62,6 +63,7 @@ function AppContent() {
             <Route path="/resources" element={<Resources />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/studio/*" element={<StudioPage />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>
@@ -71,13 +73,15 @@ function AppContent() {
   );
 }
 
+// The router is supplied by the caller: BrowserRouter in main.jsx, StaticRouter in
+// entry-server.jsx (build-time prerender).
 function App() {
   return (
-    <Router>
+    <>
       <ScrollToTop />
       <AppContent />
       <Analytics />
-    </Router>
+    </>
   );
 }
 

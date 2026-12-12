@@ -5,20 +5,22 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, BookOpen, Clock, Tag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { client, urlFor } from '../lib/sanity';
+import { POSTS_LIST_QUERY, POSTS_KEY } from '../lib/queries';
+import { getPrerenderData } from '../lib/prerenderData';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Blog = () => {
     const headerRef = useRef(null);
     const gridRef = useRef(null);
-    const [posts, setPosts] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const prerenderedPosts = getPrerenderData(POSTS_KEY);
+    const [posts, setPosts] = useState(prerenderedPosts ?? []);
+    const [loading, setLoading] = useState(prerenderedPosts === undefined);
 
     useEffect(() => {
         const fetchPosts = async () => {
             try {
-                const query = `*[_type == "post"] | order(publishedAt desc)`;
-                const data = await client.fetch(query);
+                const data = await client.fetch(POSTS_LIST_QUERY);
                 setPosts(data);
                 setLoading(false);
             } catch (error) {
@@ -27,6 +29,8 @@ const Blog = () => {
             }
         };
 
+        // Prerendered pages already carry the list; refresh it in the background anyway
+        // so posts published after the last build still appear.
         fetchPosts();
 
         // SEO page load animation
@@ -59,7 +63,7 @@ const Blog = () => {
     }, [loading, posts]);
 
     return (
-        <main className="w-full bg-brand-surface pt-32 pb-24 min-h-screen">
+        <div className="w-full bg-brand-surface pt-32 pb-24 min-h-screen">
             <SEO
                 title="Insights & Expertise"
                 description="Explore R&J Wood Trading's latest articles on sustainable forestry, timber characteristics, industry insights, and the benefits of natural wood products."
@@ -158,7 +162,7 @@ const Blog = () => {
                 )}
             </section>
 
-        </main>
+        </div>
     );
 };
 

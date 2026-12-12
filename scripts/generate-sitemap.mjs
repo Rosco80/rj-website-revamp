@@ -7,6 +7,7 @@ import { createClient } from '@sanity/client';
 import { writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { STATIC_ROUTES } from '../src/lib/routes.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const BASE_URL = 'https://rjwoodtrading.com';
@@ -20,25 +21,7 @@ const client = createClient({
 
 // Static pages carry no <lastmod>: stamping them with the build date on every deploy
 // makes the value meaningless and teaches Google to ignore it. Blog posts use _updatedAt.
-const staticPages = [
-    '/',
-    '/about',
-    '/products',
-    '/products/balau',
-    '/products/merbau',
-    '/products/teak',
-    '/export/europe',
-    '/export/middle-east',
-    '/wood-comparison',
-    '/compliance',
-    '/vitrex',
-    '/agarwood',
-    '/blog',
-    '/resources',
-    '/quote',
-    '/contact',
-    '/privacy',
-].map((url) => ({ url }));
+const staticPages = STATIC_ROUTES.map((url) => ({ url }));
 
 // Google ignores <changefreq> and <priority>; it only uses <loc> and an accurate <lastmod>.
 function urlEntry({ url, lastmod }) {

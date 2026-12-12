@@ -1,4 +1,6 @@
 {
+    "cleanUrls": true,
+    "trailingSlash": false,
     "redirects": [
         { "source": "/home", "destination": "/", "permanent": true },
         { "source": "/vitrex-timber-industries", "destination": "/vitrex", "permanent": true },
@@ -7,9 +9,8 @@
         { "source": "/naLogImpressions", "destination": "/", "permanent": true }
     ],
     "rewrites": [
-        {
-            "source": "/((?!assets/|.*\\.(?:ico|png|jpe?g|webp|avif|gif|svg|xml|txt|css|js|mjs|map|json|pdf|woff2?)$).*)",
-            "destination": "/index.html"
-        }
+        { "source": "/studio", "destination": "/_app-shell.html" },
+        { "source": "/studio/:path*", "destination": "/_app-shell.html" },
+        { "source": "/blog/:slug", "destination": "/_app-shell.html" }
     ]
 }

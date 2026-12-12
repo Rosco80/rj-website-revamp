@@ -1,40 +1,48 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import SEO from '../components/SEO';
 import { useParams, Link } from 'react-router-dom';
 import { PortableText } from '@portabletext/react';
 import { client, urlFor } from '../lib/sanity';
+import { POST_BY_SLUG_QUERY, postKey } from '../lib/queries';
+import { getPrerenderData } from '../lib/prerenderData';
+import NotFound from './NotFound';
 import { ArrowLeft, Calendar, Clock, Tag } from 'lucide-react';
 import gsap from 'gsap';
 
 const BlogPost = () => {
     const { slug } = useParams();
-    const [post, setPost] = useState(null);
-    const [loading, setLoading] = useState(true);
+    // Prerendered pages carry their post inline; anything else is fetched and cached by slug.
+    // Value per slug: undefined = not loaded yet, null = not found, object = the post.
+    const prerenderedPost = getPrerenderData(postKey(slug));
+    const [fetchedPosts, setFetchedPosts] = useState({});
+    const post = prerenderedPost !== undefined ? prerenderedPost : fetchedPosts[slug];
+    const loading = post === undefined;
+    // Prerendered posts are already visible in the HTML; only fade in posts fetched client-side.
+    const shouldAnimate = prerenderedPost === undefined;
 
     useEffect(() => {
-        const fetchPost = async () => {
-            try {
-                const query = `*[_type == "post" && slug.current == $slug][0]`;
-                const data = await client.fetch(query, { slug });
-                setPost(data);
-                setLoading(false);
-            } catch (error) {
+        if (!loading) return undefined;
+
+        let cancelled = false;
+        client.fetch(POST_BY_SLUG_QUERY, { slug })
+            .catch((error) => {
                 console.error('Error fetching post:', error);
-                setLoading(false);
-            }
-        };
+                return null;
+            })
+            .then((data) => {
+                if (!cancelled) setFetchedPosts((prev) => ({ ...prev, [slug]: data ?? null }));
+            });
+        return () => { cancelled = true; };
+    }, [slug, loading]);
 
-        fetchPost();
-    }, [slug]);
-
-    useEffect(() => {
-        if (!loading && post) {
+    useLayoutEffect(() => {
+        if (post && shouldAnimate) {
             gsap.fromTo(".post-content",
                 { opacity: 0, y: 30 },
                 { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
             );
         }
-    }, [loading, post]);
+    }, [post, shouldAnimate]);
 
     if (loading) {
         return (
@@ -45,14 +53,7 @@ const BlogPost = () => {
     }
 
     if (!post) {
-        return (
-            <div className="min-h-screen bg-brand-surface pt-40 text-center">
-                <h2 className="text-3xl font-display text-brand-charcoal mb-4">Post not found</h2>
-                <Link to="/blog" className="text-brand-moss hover:text-brand-clay transition-colors underline">
-                    Return to Blog
-                </Link>
-            </div>
-        );
+        return <NotFound />;
     }
 
     return (
@@ -80,7 +81,7 @@ const BlogPost = () => {
                     "publisher": { "@type": "Organization", "name": "R&J Wood Trading", "url": "https://rjwoodtrading.com" }
                 }}
             />
-            <div className="max-w-4xl mx-auto px-6 md:px-12 post-content opacity-0">
+            <div className="max-w-4xl mx-auto px-6 md:px-12 post-content">
                 {/* Back Link */}
                 <Link to="/blog" className="inline-flex items-center gap-2 text-brand-clay font-mono text-sm uppercase tracking-widest mb-12 hover:text-brand-moss transition-colors group">
                     <ArrowLeft size={16} className="transform group-hover:-translate-x-1 transition-transform" />

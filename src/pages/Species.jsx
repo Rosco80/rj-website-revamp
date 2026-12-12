@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import NotFound from './NotFound';
 import SEO from '../components/SEO';
 import { ShieldCheck, Ruler, Anchor, Leaf, ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
@@ -16,7 +17,7 @@ const speciesData = {
         description: 'Balau is an extremely dense, high-durability heavy hardwood. Its natural resistance to fungal decay and insect attacks makes it the undisputed choice for structural grading, extreme coastal climates, and high-traffic decking.',
         techSpecs: [
             { label: 'Classification', value: 'Heavy Hardwood' },
-            { label: 'Air-Dry Density', value: '850 - 1105 kg/mÂ³' },
+            { label: 'Air-Dry Density', value: '850 - 1105 kg/m³' },
             { label: 'MGR Grading', value: 'Select & Better / Standard' },
             { label: 'Moisture Content', value: 'Kiln Dried (KD) to <20%' }
         ],
@@ -35,7 +36,7 @@ const speciesData = {
         description: 'Merbau stands as the pinnacle for luxury interiors. With a rich reddish-brown hue and excellent dimensional stability, it is highly sought after by premium B2B architects for custom flooring, high-end joinery, and exquisite furniture.',
         techSpecs: [
             { label: 'Classification', value: 'Heavy Hardwood (Premium)' },
-            { label: 'Air-Dry Density', value: '510 - 1040 kg/mÂ³' },
+            { label: 'Air-Dry Density', value: '510 - 1040 kg/m³' },
             { label: 'MGR Grading', value: 'Select & Better' },
             { label: 'Janka Hardness', value: 'Extremely High' }
         ],
@@ -54,7 +55,7 @@ const speciesData = {
         description: 'The global gold standard for marine and exterior luxury. Our Teak is harvested under strict plantation quotas from Kelantan and Thailand, locking in its unmatched natural oil content and environmental resilience.',
         techSpecs: [
             { label: 'Classification', value: 'Premium Hardwood' },
-            { label: 'Air-Dry Density', value: '610 - 750 kg/mÂ³' },
+            { label: 'Air-Dry Density', value: '610 - 750 kg/m³' },
             { label: 'Supply Origin', value: 'Malaysian & Thai Plantations' },
             { label: 'Yield Regulation', value: 'Strict 100cm+ Diameter Harvest' }
         ],
@@ -79,7 +80,7 @@ const Species = () => {
     }, [id, speciesInfo]);
 
     if (!speciesInfo) {
-        return <Navigate to="/products" replace />;
+        return <NotFound />;
     }
 
     const { name, seoTitle, seoDescription, keywords, heroTagline, heroImage, description, techSpecs, sellingPoints } = speciesInfo;
@@ -131,7 +132,7 @@ const Species = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     <div>
                         <Link to="/products" className="text-brand-clay font-mono text-xs tracking-widest uppercase mb-6 inline-flex hover:underline">
-                            â† Back to Portfolio
+                            ← Back to Portfolio
                         </Link>
                         <h1 className="text-5xl md:text-7xl font-display italic text-brand-charcoal mb-4">
                             {name}
@@ -147,7 +148,7 @@ const Species = () => {
                         </p>
                     </div>
                     <div className="relative aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
-                        <img src={heroImage} alt={`${name} Timber`} title={`${name} â€” Premium Malaysian Hardwood`} className="w-full h-full object-cover" fetchPriority="high" />
+                        <img src={heroImage} alt={`${name} Timber`} title={`${name} — Premium Malaysian Hardwood`} className="w-full h-full object-cover" fetchPriority="high" />
                         <div className="absolute inset-0 bg-brand-moss/10 mix-blend-multiply"></div>
                     </div>
                 </div>

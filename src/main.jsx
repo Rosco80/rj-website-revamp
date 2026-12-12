@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { HelmetProvider } from 'react-helmet-async'
+import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 import { Analytics } from '@vercel/analytics/react'
@@ -18,17 +19,22 @@ const container = document.getElementById('root')
 const app = (
   <StrictMode>
     <HelmetProvider>
-      <App />
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
     </HelmetProvider>
     <Analytics />
     <SpeedInsights />
   </StrictMode>
 )
 
-// react-snap pre-renders pages as static HTML; hydrate if content already exists,
-// otherwise do a normal client-side render (development / first load without pre-rendering)
-if (container.hasChildNodes()) {
-  hydrateRoot(container, app)
+// scripts/prerender.mjs stamps #root with the path it rendered. Hydrate only when that
+// matches the current URL; otherwise (the SPA shell, 404.html, or a page served for a
+// different path) render from scratch.
+if (container.dataset.prerendered === window.location.pathname) {
+  hydrateRoot(container, app, {
+    onRecoverableError: (error) => console.warn('[hydration]', error),
+  })
 } else {
   createRoot(container).render(app)
 }

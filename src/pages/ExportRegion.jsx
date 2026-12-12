@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import NotFound from './NotFound';
 import SEO from '../components/SEO';
 import { Globe, ShieldCheck, TreePine, Warehouse, ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
@@ -50,7 +51,7 @@ const ExportRegion = () => {
     }, [region, regionInfo]);
 
     if (!regionInfo) {
-        return <Navigate to="/" replace />;
+        return <NotFound />;
     }
 
     const { name, seoTitle, seoDescription, keywords, heroTagline, heroImage, description, marketFocus, sellingPoints } = regionInfo;
