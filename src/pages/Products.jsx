@@ -29,13 +29,15 @@ const timberProducts = [
         category: "Interior & Joinery",
         image: "/products/Light_hardwood_P1.webp",
         description: "Premium light hardwoods perfect for fine interior joinery, light structural work, and elegant paneling.",
-        keywords: "Red Meranti supplier, light tropical hardwood"
+        keywords: "Red Meranti supplier, light tropical hardwood",
+        links: [{ label: "Meranti & grading guide", to: "/blog/why-top-furniture-factories-are-switching-back-to-meranti" }]
     },
     {
         title: "Light Hardwood (Alternative Profile)",
         category: "Interior & Joinery",
         image: "/products/light_hardwood_P2.webp",
-        description: "Alternative profiles of our signature light hardwoods, tailored for specialized architectural finishes."
+        description: "Alternative profiles of our signature light hardwoods, tailored for specialized architectural finishes.",
+        links: [{ label: "Meranti & grading guide", to: "/blog/why-top-furniture-factories-are-switching-back-to-meranti" }]
     },
     {
         title: "Mixed Hardwood",
@@ -327,7 +329,7 @@ const Products = () => {
                                         </span>
                                     )}
                                     <div className="mt-auto flex flex-col gap-2">
-                                        {(prod.links || [{ label: 'Learn about grading', to: '/about' }]).map((link) => (
+                                        {(prod.links || [{ label: 'Request a quote', to: '/quote' }]).map((link) => (
                                             <Link key={link.to} to={link.to} className="inline-flex items-center gap-2 text-brand-moss font-medium text-sm hover:text-brand-clay transition-colors group/link">
                                                 {link.label}
                                                 <ArrowRight size={16} className="group-hover/link:translate-x-1 transition-transform" />
