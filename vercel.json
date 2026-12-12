@@ -9,8 +9,8 @@
         { "source": "/naLogImpressions", "destination": "/", "permanent": true }
     ],
     "rewrites": [
-        { "source": "/studio", "destination": "/_app-shell.html" },
-        { "source": "/studio/:path*", "destination": "/_app-shell.html" },
-        { "source": "/blog/:slug", "destination": "/_app-shell.html" }
+        { "source": "/studio", "destination": "/_app-shell" },
+        { "source": "/studio/:path*", "destination": "/_app-shell" },
+        { "source": "/blog/:slug", "destination": "/_app-shell" }
     ]
 }
