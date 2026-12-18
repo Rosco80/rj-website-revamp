@@ -6,7 +6,12 @@
         { "source": "/vitrex-timber-industries", "destination": "/vitrex", "permanent": true },
         { "source": "/about-us", "destination": "/about", "permanent": true },
         { "source": "/services", "destination": "/products", "permanent": true },
-        { "source": "/naLogImpressions", "destination": "/", "permanent": true }
+        { "source": "/naLogImpressions", "destination": "/", "permanent": true },
+        { "source": "/why-choose-sustainable-malaysian-timber-for-your-construction-and-furniture", "destination": "/blog/why-choose-sustainable-malaysian-timber", "permanent": true },
+        { "source": "/agarwood-essential-oil", "destination": "/blog/agarwood-essential-oil", "permanent": true },
+        { "source": "/exploring-the-unique-qualities-of-merbau-balau-and-keruing-wood", "destination": "/blog/exploring-merbau-balau-and-keruing-woods", "permanent": true },
+        { "source": "/contact-us", "destination": "/contact", "permanent": true },
+        { "source": "/our-blog", "destination": "/blog", "permanent": true }
     ],
     "rewrites": [
         { "source": "/studio", "destination": "/_app-shell" },
